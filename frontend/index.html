@@ -7,7 +7,7 @@
 <script>
 
 function loadData(){
-fetch("http://172.31.34.4:30081/fetch.php")
+fetch("http://13.60.217.13:30081/fetch.php")
 .then(res => res.json())
 .then(data => {
 
@@ -35,7 +35,7 @@ e.preventDefault();
 
 let formData = new FormData(document.getElementById("form"));
 
-fetch("http://172.31.34.4:30081/insert.php",{
+fetch("http://13.60.217.13:30081/insert.php",{
 method:"POST",
 body:formData
 })

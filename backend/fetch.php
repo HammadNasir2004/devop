@@ -1,6 +1,6 @@
 <?php
 
-$conn = new mysqli("mysql-service","root","root123","formdb");
+$conn = new mysqli("mysql","root","root123","formdb");
 
 $result = $conn->query("SELECT * FROM users");
 
