@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Student Form</title>
+
+<script>
+
+function loadData(){
+fetch("http://172.31.34.4:30081/fetch.php")
+.then(res => res.json())
+.then(data => {
+
+let table="";
+
+data.forEach(row => {
+
+table += "<tr>";
+table += "<td>"+row.id+"</td>";
+table += "<td>"+row.name+"</td>";
+table += "<td>"+row.email+"</td>";
+table += "</tr>";
+
+});
+
+document.getElementById("tabledata").innerHTML = table;
+
+});
+
+}
+
+function submitForm(e){
+
+e.preventDefault();
+
+let formData = new FormData(document.getElementById("form"));
+
+fetch("http://172.31.34.4:30081/insert.php",{
+method:"POST",
+body:formData
+})
+.then(res=>res.text())
+.then(data=>{
+loadData();
+});
+
+}
+
+</script>
+
+</head>
+
+<body onload="loadData()">
+
+<h2>Student Form</h2>
+
+<form id="form" onsubmit="submitForm(event)">
+
+Name:<br>
+<input type="text" name="name" required><br><br>
+
+Email:<br>
+<input type="email" name="email" required><br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<h2>Students List</h2>
+
+<table border="1">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+</tr>
+
+<tbody id="tabledata"></tbody>
+
+</table>
+
+</body>
+</html>
